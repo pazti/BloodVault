@@ -1,0 +1,24 @@
+namespace bloodvault
+
+/// BloodVault vault summary, written in Blood against the Rizzbase Blood SDK
+/// (github.com/Rizzbase/blood). Opens the same bloodvault.rizz file the
+/// terminal seals, lists collections and record counts, and proves the
+/// file format is shared across SDKs. Read only: never writes chain data,
+/// never touches keys.
+///
+/// Verified on Blood 0.0.23: check ok, lint 0 findings, run opened the
+/// terminal sealed demo vault and printed matching counts.
+/// Passphrase comes from BLOODVAULT_PASSPHRASE, defaulting to the public
+/// demo passphrase used by demo.sh. Set your own for a real vault.
+pub fn main() -> u8 needs { std.sys.Host } fails { rizzbase.Error } {
+    provide { std.sys.Host } {
+        let passphrase = std.sys.Env.var("BLOODVAULT_PASSPHRASE") ?? "demo-passphrase-change-me"
+        let db = rizzbase.Database.open("bloodvault.rizz", passphrase)?
+        std.sys.Stdio.eprintln("project: ${db.project_name()}")
+        for lobby in db.list_lobbies() {
+            let docs = db.list(lobby.id)?
+            std.sys.Stdio.eprintln("${lobby.name}: ${docs.len()}")
+        }
+    }
+    0
+}

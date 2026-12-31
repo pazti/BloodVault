@@ -1,0 +1,4 @@
+bloodvault.rizz
+*.rizz
+node_modules/
+.env

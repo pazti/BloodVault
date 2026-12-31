@@ -1,0 +1,50 @@
+BloodVault created bloodvault.rizz. One sealed file. Your keys.
+Watching 7VHUFJHWu2CuExkJcJrzhQPJ2oygupTWkL2A2For4BmE (demo-wallet). Public address only, nothing to sign.
+Rule 4aa3672d6888: any_move 0.000001 SOL on 7VHUFJ..4BmE
+Blood Client RPC https://node.bloodclient.app/state/rpc (read only)
+demo-wallet balance 125.625842 SOL exact at slot 488016633
+  slot 487959744 sol_out  -0.000061 SOL y5FaEof1ziJXjzMj..
+  ALERT rule any_move 0.000001 SOL fired at slot 487959744, receipt sealed
+  slot 487960855 sol_out  -0.000061 SOL 2QBh4s9zCxFTHo11..
+  ALERT rule any_move 0.000001 SOL fired at slot 487960855, receipt sealed
+  slot 487961787 touch    +0.000000 SOL 4VffY6KMR9saVUez..
+  slot 487961956 unknown  unknown 2ARnCUWHPCqVQYe2..
+  slot 487977965 sol_out  -0.000061 SOL 5an1YPg5SpTMHCfK..
+  ALERT rule any_move 0.000001 SOL fired at slot 487977965, receipt sealed
+  slot 487986874 sol_out  -0.000061 SOL 3SVp88DdnQN3PJvA..
+  ALERT rule any_move 0.000001 SOL fired at slot 487986874, receipt sealed
+  slot 488010128 unknown  unknown 2cVgyKQ8auQ5wKs2..
+  slot 488013468 unknown  unknown 6SogMRJaKHcFZVS6..
+  slot 488013751 unknown  unknown 2v1izNXWZ7zaMJi4..
+  slot 488015976 unknown  unknown 32nKT8zs66HQDbEB..
+Sync done. 10 new events, 4 alerts, last slot 488016633, vault sealed to bloodvault.rizz
+slot 488015976  7VHUFJ..4BmE  unknown  unknown  32nKT8zs66HQDbEB..
+slot 488013751  7VHUFJ..4BmE  unknown  unknown  2v1izNXWZ7zaMJi4..
+slot 488013468  7VHUFJ..4BmE  unknown  unknown  6SogMRJaKHcFZVS6..
+slot 488010128  7VHUFJ..4BmE  unknown  unknown  2cVgyKQ8auQ5wKs2..
+slot 487986874  7VHUFJ..4BmE  sol_out  -0.000061 SOL  3SVp88DdnQN3PJvA..
+slot 487977965  7VHUFJ..4BmE  sol_out  -0.000061 SOL  5an1YPg5SpTMHCfK..
+slot 487961956  7VHUFJ..4BmE  unknown  unknown  2ARnCUWHPCqVQYe2..
+slot 487961787  7VHUFJ..4BmE  touch    +0.000000 SOL  4VffY6KMR9saVUez..
+slot 487960855  7VHUFJ..4BmE  sol_out  -0.000061 SOL  2QBh4s9zCxFTHo11..
+slot 487959744  7VHUFJ..4BmE  sol_out  -0.000061 SOL  y5FaEof1ziJXjzMj..
+2026-12-31T01:50:27.997Z  slot 487959744  7VHUFJ..4BmE  sol_out -0.000061 SOL
+2026-12-31T01:50:28.805Z  slot 487977965  7VHUFJ..4BmE  sol_out -0.000061 SOL
+2026-12-31T01:50:28.205Z  slot 487960855  7VHUFJ..4BmE  sol_out -0.000061 SOL
+2026-12-31T01:50:29.013Z  slot 487986874  7VHUFJ..4BmE  sol_out -0.000061 SOL
+Mint EPjFWd..Dt1v slot 488016500 complete=false holders=977698 supply=7,904,448,960.604
+Pools 1.98%  Locked 0.01%  Burned 0.00%
+  #1 7VHUFJ..4BmE 1,912,334,218.521 wallet
+  #2 H8BgJg..5hss 419,011,888.054 wallet
+  #3 2GAPBY..Dia1 150,474,811.64 program
+  #4 DBD8hA..ZcFY 149,961,298.416 program
+  #5 AVzP2G..QK49 116,108,691.895 program
+BloodVault bloodvault.rizz 79510 bytes, sealed
+wallets 1  rules 1  events 10  alerts 4  snapshots 1
+last indexed slot 488015976  live slot 488016658
+Right passphrase: vault opens, counts {"wallets":1,"rules":1,"events":10,"alerts":4,"snapshots":1}
+Wrong passphrase: authentication failed, as it must
+Tampered copy: authentication failed, the file protects itself
+Offline copy reopen: counts {"wallets":1,"rules":1,"events":10,"alerts":4,"snapshots":1}, history intact, no network used
+Blood Client ended the RPC bill. BloodVault ends the indexer bill and the watchlist leak.
+Build your backend. Own your database.
