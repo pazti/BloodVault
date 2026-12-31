@@ -17,7 +17,23 @@ no signing, no trading, no token buying.
 
 Build your backend. Own your database.
 
+![BloodVault live web terminal](proof/web-terminal.svg)
+
+![Rizzbase mascot holding a sealed file](web/mascot.svg)
+
 ## Run it
+
+Web terminal, one click live demo:
+
+```sh
+npm start
+# open http://localhost:4173 and press Run one click live demo
+```
+
+The terminal shows the live wallet feed, alerts firing, USDC holders
+view and sealed vault proof, all read only through Blood Client.
+
+CLI:
 
 Node 20 or newer. No dependencies.
 

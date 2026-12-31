@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BloodVault — Own your Solana memory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#050807;color:#f4efe6;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(900px 600px at 85% 0%,rgba(20,184,166,.35),transparent 60%),radial-gradient(700px 500px at 0% 90%,rgba(220,38,38,.28),transparent 60%),radial-gradient(600px 400px at 50% 50%,rgba(245,158,11,.10),transparent);z-index:-1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 34px}.logo{font-weight:900;letter-spacing:.14em}.logo b{color:#fb4d5e}.pill{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);backdrop-filter:blur(18px);padding:9px 16px;border-radius:999px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;padding:28px 34px 10px;align-items:center;max-width:1440px;margin:auto}
+h1{font-family:Georgia,serif;font-size:clamp(48px,6.2vw,92px);line-height:.98;margin:14px 0}h1 em{color:#2dd4bf}.sub{font-size:19px;line-height:1.55;color:#d8d2c4;max-width:640px}
+button{background:#f4efe6;color:#08110e;border:0;padding:16px 26px;border-radius:999px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 12px 40px rgba(45,212,191,.25)}button:hover{transform:translateY(-2px)}button:disabled{opacity:.6}
+.ghost{background:rgba(255,255,255,.07);color:#f4efe6;border:1px solid rgba(255,255,255,.2);box-shadow:none;margin-left:10px}
+.mascot{position:relative;text-align:center}.mascot img{width:min(430px,90%);filter:drop-shadow(0 40px 60px rgba(0,0,0,.55));animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-14px)}}
+.chip{position:absolute;background:rgba(10,20,18,.72);border:1px solid rgba(45,212,191,.45);backdrop-filter:blur(16px);border-radius:16px;padding:12px 16px;text-align:left}.chip b{display:block;font-family:ui-monospace,monospace}.chip span{color:#a7b8b2;font-size:12px}.c1{left:0;bottom:18%}.c2{right:0;top:12%}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;padding:22px 34px 40px;max-width:1440px;margin:auto}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:22px;backdrop-filter:blur(20px);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.card h2{margin:0 0 6px;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#9fd8cf}.big{font-family:Georgia,serif;font-size:52px}.muted{color:#a7b8b2}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid rgba(255,255,255,.09);font-family:ui-monospace,monospace;font-size:14px;animation:in .5s both}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.tag{padding:4px 10px;border-radius:999px;background:rgba(45,212,191,.16);color:#5eead4}.out{color:#fda4af}.in2{color:#5eead4}.unk{color:#fbbf24}
+.alert{border:1px solid rgba(251,77,94,.5);background:rgba(220,38,38,.12);border-radius:16px;padding:13px 16px;margin-top:10px;font-family:ui-monospace,monospace;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat b{font-size:30px;display:block}.stat span{color:#a7b8b2;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+footer{padding:0 34px 34px;text-align:center;color:#a7b8b2;max-width:900px;margin:auto;line-height:1.6}
+@media(max-width:860px){.hero,.grid{grid-template-columns:1fr;padding-left:18px;padding-right:18px}nav{padding:16px 18px}.stats{grid-template-columns:repeat(2,1fr)}.mascot img{width:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="bg"></div>
+<nav><div class="logo">BLOOD<b>VAULT</b></div><div class="pill">Blood Client Hackathon · read only · no keys</div></nav>
+<section class="hero"><div>
+<div class="pill">Solana tracker · alert engine · mini indexer</div>
+<h1>Own your<br><em>Solana memory.</em></h1>
+<p class="sub">Blood Client reads every block with no RPC. BloodVault remembers what matters to you in one sealed <b>.rizz</b> file nobody else can read. No account. No hosted indexer. No watchlist handed to a server.</p>
+<button id="run">▶ Run one click live demo</button><button class="ghost" onclick="document.getElementById('terminal').scrollIntoView({behavior:'smooth'})">See terminal</button>
+<p class="muted" id="status">Live mainnet data through Blood Client. Public addresses only.</p></div>
+<div class="mascot"><img src="mascot.svg" alt="Rizzbase mascot holding a sealed file">
+<div class="chip c1"><b>bloodvault.rizz</b><span>One sealed file · AES 256 GCM</span></div>
+<div class="chip c2"><b id="slotChip">slot —</b><span>exact, never guessed</span></div></div></section>
+
+<main class="grid" id="terminal">
+<section class="card"><h2>Wallet feed · live</h2>
+<div class="big" id="balance">— SOL</div><div class="muted" id="wallet">Press run. Balance, events and alerts load from Blood Client mainnet.</div>
+<div id="feed"></div></section>
+<aside>
+<section class="card"><h2>Alerts fired</h2><div id="alerts"><p class="muted">Rules seal a receipt into the vault when they fire.</p></div></section>
+<section class="card" style="margin-top:18px"><h2>Holders view · USDC</h2><div id="holders"><p class="muted">Pool, lock and top holder split from Blood Client.</p></div></section>
+<section class="card" style="margin-top:18px"><h2>Sealed vault proof</h2><div class="stats" id="vault"></div>
+<p class="muted">Wrong passphrase fails. One character tamper fails. Offline copy reopens with full history.</p></section>
+</aside></main>
+<footer><b>Build your backend. Own your database.</b><br>Blood Client ended the RPC bill. BloodVault ends the indexer bill and the watchlist leak.</footer>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n==null?'unknown':Number(n).toLocaleString(undefined,{maximumFractionDigits:6});
+async function run(){const b=$('run');b.disabled=true;b.textContent='Syncing live mainnet…';$('status').textContent='Reading Blood Client slot, balance, signatures and holders…';
+try{const d=await(await fetch('/api/live')).json();if(d.error)throw new Error(d.error);
+$('slotChip').textContent='slot '+d.slot.toLocaleString();$('balance').textContent=fmt(d.balanceSol)+' SOL';
+$('wallet').textContent=d.walletShort+' · exact at slot '+d.balanceSlot.toLocaleString()+' · fetched '+new Date(d.fetchedAt).toLocaleTimeString();
+$('feed').innerHTML=d.events.map((e,i)=>`<div class="row" style="animation-delay:${i*70}ms"><span><span class="tag">${e.kind}</span> slot ${e.slot.toLocaleString()}</span><span class="${e.solDelta<0?'out':e.solDelta>0?'in2':'unk'}">${e.solDelta==null?'unknown':(e.solDelta>0?'+':'')+fmt(e.solDelta)+' SOL'}</span><span>${e.shortSig}</span></div>`).join('');
+$('alerts').innerHTML=d.alerts.length?d.alerts.map(a=>`<div class="alert">ALERT ${a.kind} ${fmt(a.solDelta)} SOL<br>slot ${a.slot.toLocaleString()} · receipt ${a.receipt}</div>`).join(''):'<p class="muted">No rule fired in this window. Unknown stays unknown.</p>';
+const h=d.holders;$('holders').innerHTML=`<div class="big" style="font-size:38px">${h.count?Number(h.count).toLocaleString():'—'}</div><div class="muted">holders · ${h.mintShort} · slot ${h.slot?Number(h.slot).toLocaleString():'—'} · pools ${h.poolsPct??'—'}% · locked ${h.lockedPct??'—'}%</div>`+h.top.map(t=>`<div class="row"><span>#${t.rank} ${t.owner}</span><span>${fmt(t.amount)}</span><span>${t.kind}</span></div>`).join('');
+const c=d.vault.collections;$('vault').innerHTML=Object.entries(c).map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+$('status').textContent='Live sync done. '+d.events.length+' events indexed, '+d.alerts.length+' alerts sealed.';
+}catch(e){$('status').textContent='Live endpoint did not answer: '+e.message+'. Vault history still works offline.'}
+b.disabled=false;b.textContent='▶ Run one click live demo'}
+$('run').onclick=run;run();
+</script></body></html>
